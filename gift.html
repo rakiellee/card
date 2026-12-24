@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Alun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson-bg: #2e0409;
+      --crimson-deep: #1b0205;
+      --ink: #4d0811;
+      --ink-soft: #6e3138;
+      --paper: #f4e8d7;
+      --paper-light: #f9f1e6;
+      --paper-pill: #e9dac6;
+      --gold: #f2cc84;
+      --cream-text: #fcf5ec;
+      --muted-text: #dec0c3;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--cream-text);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(112, 16, 28, 0.5) 0%, transparent 70%),
+        linear-gradient(180deg, var(--crimson-bg) 0%, var(--crimson-deep) 100%);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1.5rem 1.2rem 3.5rem;
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Plain top header links (hidden on Home) */
+    .top-links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 1.25rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.86rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+    }
+
+    .top-links.hidden { display: none; }
+
+    .top-links button {
+      background: none;
+      border: none;
+      color: var(--muted-text);
+      font-family: inherit;
+      font-size: 1.05rem;
+      cursor: pointer;
+      padding: 0.1rem 0;
+      transition: color 0.2s ease;
+    }
+
+    .top-links button:hover,
+    .top-links button.active {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      text-align: center;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.45s ease forwards;
+    }
+
+    .view.active { display: block; }
+
+    /* HOME */
+    .hero-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(3.4rem, 9vw, 5.5rem);
+      font-weight: 400;
+      line-height: 1.02;
+      color: #fffaf3;
+      margin-top: 0.5rem;
+    }
+
+    .hero-sub {
+      color: var(--muted-text);
+      font-size: 0.94rem;
+      max-width: 390px;
+      margin: 0.65rem auto 1.25rem;
+      line-height: 1.6;
+    }
+
+    .home-tree-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 1.6rem;
+    }
+
+    .home-tree {
+      width: min(265px, 68vw);
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.6));
+      transform-origin: 50% 92%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .home-tree-wrap:hover .home-tree {
+      transform: rotate(-1.5deg) scale(1.02);
+    }
+
+    .tree-bulb {
+      animation: bulbPulse 2.6s ease-in-out infinite alternate;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    .tree-bulb.d1 { animation-delay: 0.55s; }
+    .tree-bulb.d2 { animation-delay: 1.1s; }
+    .tree-bulb.d3 { animation-delay: 1.7s; }
+
+    /* Home "next" button — warm champagne gold */
+    .next-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: linear-gradient(135deg, #f7dfaa 0%, #e5b869 100%);
+      color: #36060c;
+      border: none;
+      border-radius: 999px;
+      padding: 0.78rem 2.2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .next-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      filter: brightness(1.04);
+    }
+
+    .next-link:active {
+      transform: translateY(0);
+    }
+
+    /* CREAM STATIONERY SHEET */
+    .sheet {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 2.1rem 1.85rem 2.25rem;
+      text-align: left;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+    }
+
+    .sheet.centered { text-align: center; }
+
+    /* Cream sheet "← back" button — quiet & clean */
+    .text-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: transparent;
+      color: #7a1c27;
+      border: 1px solid rgba(77, 8, 17, 0.24);
+      border-radius: 999px;
+      padding: 0.42rem 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 1.25rem;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .text-back:hover {
+      background: rgba(77, 8, 17, 0.07);
+      border-color: rgba(77, 8, 17, 0.45);
+      transform: translateX(-2px);
+    }
+
+    .sheet-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.8rem, 7vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+
+    .sheet-sub {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin: 0.35rem 0 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* BOUQUET + SINGLE PHOTO STRIP */
+    .bouquet-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0.25rem auto 1.65rem;
+    }
+
+    #mixedBouquet {
+      width: min(300px, 84vw);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 14px 22px rgba(77, 8, 17, 0.22));
+    }
+
+    .single-photo-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0.5rem auto 0;
+    }
+
+    .single-photo-frame {
+      width: 100%;
+      max-width: 280px;
+      background: var(--paper-light);
+      padding: 0.55rem 0.55rem 0.85rem;
+      border: 1px solid rgba(77, 8, 17, 0.14);
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(77, 8, 17, 0.14);
+    }
+
+    .single-photo-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      background: #dfd0bc;
+    }
+
+    .photo-cap {
+      margin-top: 0.55rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--ink-soft);
+    }
+
+    .sheet-footer {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 1.5rem;
+    }
+
+    /* Cream sheet "next →" button — rich velvet crimson */
+    .sheet-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: linear-gradient(135deg, #6e101c 0%, #4d0811 100%);
+      color: #fcf5ec;
+      border: none;
+      border-radius: 999px;
+      padding: 0.72rem 1.85rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(77, 8, 17, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .sheet-next:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(77, 8, 17, 0.36);
+      filter: brightness(1.08);
+    }
+
+    .sheet-next:active {
+      transform: translateY(0);
+    }
+
+    /* MUSIC CARD + VINYL LINER NOTE */
+    .music-sheet {
+      max-width: 560px;
+      text-align: center;
+    }
+
+    .music-script {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(2.9rem, 7.5vw, 4rem);
+      font-weight: 400;
+      color: #5b0712;
+      line-height: 1;
+    }
+
+    .music-eyebrow {
+      margin: 0.35rem 0 1.35rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #6b242c;
+    }
+
+    .song-stage {
+      background: #5b0712;
+      border: 5px solid #5b0712;
+      border-radius: 6px;
+      padding: 1.05rem 1.15rem 0.9rem;
+      color: #fdf6ec;
+      text-align: left;
+      box-shadow: inset 0 0 0 1.5px rgba(244, 232, 215, 0.32);
+    }
+
+    .song-stage-top {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .stage-play-btn {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 10px;
+      background: #e11d38;
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .stage-play-btn:hover {
+      transform: scale(1.04);
+      filter: brightness(1.06);
+    }
+
+    .song-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    .song-artist {
+      font-size: 0.78rem;
+      color: #efd4d7;
+      margin-top: 0.15rem;
+    }
+
+    .music-scrubber {
+      width: 100%;
+      accent-color: #f4e8d7;
+      cursor: pointer;
+    }
+
+    .music-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #e6c6ca;
+      margin-top: 0.35rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vinyl-note-card {
+      margin-top: 0.95rem;
+      background: #5b0712;
+      border-radius: 6px;
+      padding: 1.25rem 1.2rem;
+      display: grid;
+      grid-template-columns: 156px 1fr;
+      gap: 1.15rem;
+      align-items: center;
+      color: #f8ece0;
+    }
+
+    .turntable-wrap {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto;
+      background: #3d030b;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .record-disc {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      overflow: hidden;
+      cursor: pointer;
+      border: 5px solid #190508;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      background: repeating-radial-gradient(circle, #2a0a10 0 2px, #160508 2px 5px);
+    }
+
+    .record-disc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+    }
+
+    .record-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #b93815;
+      border: 3px solid #f4e8d7;
+    }
+
+    .record-disc.spinning {
+      animation: vinylSpin 6.5s linear infinite;
+    }
+
+    .tonearm {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      width: 44px;
+      height: 6px;
+      background: #f5efe6;
+      border-radius: 999px;
+      transform-origin: calc(100% - 6px) 50%;
+      transform: rotate(34deg);
+      transition: transform 0.35s ease;
+      z-index: 2;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .tonearm::after {
+      content: "";
+      position: absolute;
+      right: -5px;
+      top: -5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff9f2;
+    }
+
+    .tonearm.playing {
+      transform: rotate(62deg);
+    }
+
+    .liner-copy {
+      text-align: left;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    /* EDITORIAL WISHES LEDGER */
+    .wish-header-note {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      margin: -0.2rem 0 1.35rem;
+    }
+
+    .wish-ledger {
+      list-style: none;
+      border-top: 1px solid rgba(77, 8, 17, 0.22);
+    }
+
+    .wish-row {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 0.95rem;
+      align-items: baseline;
+      padding: 1.05rem 0.25rem;
+      border-bottom: 1px solid rgba(77, 8, 17, 0.18);
+      transition: padding-left 0.2s ease;
+    }
+
+    .wish-row:hover {
+      padding-left: 0.65rem;
+    }
+
+    .wish-index {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #8a2230;
+      letter-spacing: 0.04em;
+    }
+
+    .wish-title {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.45rem;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .wish-body {
+      font-size: 0.9rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    .wish-signoff {
+      margin-top: 1.25rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.06rem;
+      color: #7a1c27;
+    }
+
+    /* COUPONS — UPGRADED VINTAGE TICKETS */
+    .ticket-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.05rem;
+      margin-top: 0.35rem;
+    }
+
+    .ticket {
+      position: relative;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      background: linear-gradient(135deg, #fcf6ee 0%, #f5e9d9 100%);
+      border: 1.25px solid rgba(77, 8, 17, 0.28);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(77, 8, 17, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.25s ease;
+    }
+
+    .ticket::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(77, 8, 17, 0.14);
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
+    .ticket:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(77, 8, 17, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .ticket.redeemed {
+      opacity: 0.6;
+      filter: saturate(0.75);
+    }
+
+    .ticket.redeemed::after {
+      content: "REDEEMED";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #6e101c;
+      color: #fcf5ec;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      transform: rotate(3deg);
+      box-shadow: 0 3px 8px rgba(77, 8, 17, 0.25);
+    }
+
+    .ticket-stub {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 1rem 0.5rem;
+      background: linear-gradient(180deg, #5d0914 0%, #42050d 100%);
+      color: var(--gold);
+      border-right: 1.5px dashed rgba(244, 232, 215, 0.55);
+    }
+
+    .ticket-stub::before,
+    .ticket-stub::after {
+      content: "";
+      position: absolute;
+      right: -8px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1px rgba(77, 8, 17, 0.18);
+      z-index: 2;
+    }
+
+    .ticket-stub::before { top: -8px; }
+    .ticket-stub::after { bottom: -8px; }
+
+    .stub-no {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 600;
+      line-height: 1;
+      color: #f6d591;
+    }
+
+    .stub-label {
+      font-size: 0.5rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(252, 245, 236, 0.72);
+    }
+
+    .ticket-main {
+      position: relative;
+      padding: 1.15rem 1.35rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+    }
+
+    .ticket-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 1.62rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .ticket-desc {
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--ink-soft);
+      max-width: 280px;
+    }
+
+    .ticket-expiry {
+      margin-top: 0.35rem;
+      background: rgba(122, 28, 39, 0.08);
+      border: 1px solid rgba(122, 28, 39, 0.14);
+      padding: 0.14rem 0.72rem;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.82rem;
+      color: #7a1c27;
+    }
+
+    /* LETTER */
+    .letter-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      line-height: 1.75;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .letter-sign {
+      text-align: right;
+      font-style: italic;
+      font-size: 1.32rem;
+      color: #7a1c27;
+      margin-top: 0.5rem;
+    }
+
+    .return-home-pill {
+      background: #5b0712;
+      color: #f4e8d7;
+      border: none;
+      border-radius: 999px;
+      padding: 0.68rem 2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .return-home-pill:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    @keyframes vinylSpin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bulbPulse {
+      from { opacity: 0.55; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    @media (max-width: 560px) {
+      .sheet { padding: 1.6rem 1.25rem 1.8rem; }
+      .ticket { grid-template-columns: 74px 1fr; }
+      .vinyl-note-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .liner-copy { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <nav class="top-links hidden" id="topLinks" aria-label="Navigation">
+    <button data-step="welcome" onclick="showView('welcome')">home</button>
+    <button data-step="bouquet" onclick="showView('bouquet')">bouquet</button>
+    <button data-step="music" onclick="showView('music')">music</button>
+    <button data-step="wishes" onclick="showView('wishes')">wishes</button>
+    <button data-step="coupons" onclick="showView('coupons')">coupons</button>
+    <button data-step="letter" onclick="showView('letter')">letter</button>
+  </nav>
+
+  <main class="container">
+    <!-- HOME WITH CHRISTMAS TREE IN FRONT -->
+    <section class="view active" id="view-welcome">
+      <h1 class="hero-script">Merry Christmas, Alun</h1>
+      <p class="hero-sub"> I hope you enjoy the holidays : D </p>
+
+      <div class="home-tree-wrap" aria-hidden="true">
+        <svg class="home-tree" viewBox="0 0 260 285" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="treeGlow" cx="50%" cy="52%" r="52%">
+              <stop offset="0%" stop-color="#f7dfa6" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#b82436" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#1b0205" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pineDeep" x1="130" y1="36" x2="130" y2="232" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2b8464" />
+              <stop offset="48%" stop-color="#185742" />
+              <stop offset="100%" stop-color="#0b2d22" />
+            </linearGradient>
+            <linearGradient id="pineLight" x1="70" y1="60" x2="205" y2="225" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#3fa37d" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#123d2f" stop-opacity="0.1" />
+            </linearGradient>
+            <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d49d48" />
+              <stop offset="50%" stop-color="#fff0c2" />
+              <stop offset="100%" stop-color="#c98d38" />
+            </linearGradient>
+            <radialGradient id="bulbRed" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#ffb3be" />
+              <stop offset="45%" stop-color="#d61e39" />
+              <stop offset="100%" stop-color="#560410" />
+            </radialGradient>
+            <radialGradient id="bulbGold" cx="35%" cy="30%" r="65%">
+              <stop offset="0%" stop-color="#fff9e3" />
+              <stop offset="48%" stop-color="#eab963" />
+              <stop offset="100%" stop-color="#7c4e12" />
+            </radialGradient>
+            <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#3b1f13" />
+              <stop offset="45%" stop-color="#6d3d27" />
+              <stop offset="100%" stop-color="#2b150c" />
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="130" cy="148" rx="116" ry="120" fill="url(#treeGlow)" />
+          <ellipse cx="130" cy="256" rx="74" ry="11" fill="#090103" opacity="0.72" />
+
+          <path d="M113 215 H147 V250 Q147 255 141 255 H119 Q113 255 113 250 Z" fill="url(#trunkGrad)" />
+
+          <path d="M130 128 C76 148 38 182 22 220 C68 232 102 233 130 228 C158 233 192 232 238 220 C222 182 184 148 130 128 Z" fill="#0b2c21" />
+          <path d="M130 86 C86 105 58 132 44 166 C82 176 107 177 130 173 C153 177 178 176 216 166 C202 132 174 105 130 86 Z" fill="#0f392b" />
+
+          <path d="M130 134 C82 152 48 181 34 216 C74 226 104 226 130 222 C156 226 186 226 226 216 C212 181 178 152 130 134 Z" fill="url(#pineDeep)" />
+          <path d="M130 92 C92 109 68 134 55 164 C88 173 110 173 130 169 C150 173 172 173 205 164 C192 134 168 109 130 92 Z" fill="url(#pineDeep)" />
+          <path d="M130 48 C104 66 86 90 77 118 C102 124 117 124 130 120 C143 124 158 124 183 118 C174 90 156 66 130 48 Z" fill="url(#pineDeep)" />
+
+          <path d="M130 50 C106 68 90 90 83 115 C106 118 118 115 130 108 Z" fill="url(#pineLight)" />
+          <path d="M130 94 C96 110 74 132 63 159 C92 162 111 158 130 148 Z" fill="url(#pineLight)" />
+          <path d="M130 136 C88 152 58 178 45 210 C82 214 106 208 130 196 Z" fill="url(#pineLight)" />
+
+          <path d="M90 112 Q130 133 170 112" stroke="url(#goldRibbon)" stroke-width="3.2" stroke-linecap="round" opacity="0.88" />
+          <path d="M68 158 Q130 186 192 158" stroke="url(#goldRibbon)" stroke-width="3.6" stroke-linecap="round" opacity="0.9" />
+          <path d="M48 206 Q130 238 212 206" stroke="url(#goldRibbon)" stroke-width="4" stroke-linecap="round" opacity="0.92" />
+
+          <circle class="tree-bulb" cx="130" cy="88" r="6" fill="url(#bulbGold)" />
+          <circle class="tree-bulb d1" cx="101" cy="136" r="6.8" fill="url(#bulbRed)" />
+          <circle class="tree-bulb d2" cx="157" cy="139" r="6.2" fill="url(#bulbGold)" />
+          <circle class="tree-bulb d3" cx="76" cy="188" r="7.4" fill="url(#bulbGold)" />
+          <circle class="tree-bulb d1" cx="130" cy="185" r="6.8" fill="url(#bulbRed)" />
+          <circle class="tree-bulb d2" cx="182" cy="190" r="7.2" fill="url(#bulbRed)" />
+          <circle class="tree-bulb d3" cx="104" cy="216" r="5.5" fill="url(#bulbGold)" />
+          <circle class="tree-bulb" cx="156" cy="216" r="5.5" fill="url(#bulbGold)" />
+
+          <rect x="74" y="236" width="24" height="20" rx="3" fill="#8b1424" />
+          <rect x="84" y="236" width="4" height="20" fill="#f2cc84" />
+          <rect x="74" y="244" width="24" height="4" fill="#f2cc84" />
+
+          <rect x="162" y="238" width="22" height="18" rx="3" fill="#d9a857" />
+          <rect x="171" y="238" width="4" height="18" fill="#5b0712" />
+          <rect x="162" y="245" width="22" height="4" fill="#5b0712" />
+
+          <g stroke="#fff2cf" stroke-width="1.4" stroke-linecap="round" opacity="0.65">
+            <line x1="130" y1="4" x2="130" y2="12" />
+            <line x1="106" y1="28" x2="113" y2="30" />
+            <line x1="154" y1="28" x2="147" y2="30" />
+          </g>
+          <path d="M130 12 L135.8 27.6 L152.5 28.5 L139.5 39 L144.1 55.2 L130 46 L115.9 55.2 L120.5 39 L107.5 28.5 L124.2 27.6 Z"
+                fill="url(#bulbGold)" stroke="#fff7e0" stroke-width="1.2" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <button class="next-link" onclick="showView('bouquet')">next &rarr;</button>
+    </section>
+
+    <!-- SECOND PAGE: BOUQUET & SINGLE PHOTO STRIP -->
+    <section class="view" id="view-bouquet">
+      <div class="sheet centered">
+        <div style="text-align:left;">
+          <button class="text-back" onclick="showView('welcome')">&larr; back</button>
+        </div>
+        <h2 class="sheet-script">Tulips &amp; Roses</h2>
+        <p class="sheet-sub">I could not hand you these in person, so here they are on your screen.</p>
+
+        <div class="bouquet-wrap" aria-hidden="true">
+          <canvas id="mixedBouquet" width="520" height="560"></canvas>
+        </div>
+
+        <div class="single-photo-wrap">
+          <div class="single-photo-frame">
+            <img src="anyaelise.jpg" alt="Photo strip" />
+            <div class="photo-cap">My anya to my elise <3 </div>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button class="sheet-next" onclick="showView('music')">next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- THIRD PAGE: MUSIC (BEFORE WISHES) -->
+    <section class="view" id="view-music">
+      <div class="sheet music-sheet">
+        <div style="text-align:left;">
+          <button class="text-back" onclick="showView('bouquet')">&larr; back</button>
+        </div>
+
+        <h2 class="music-script">Our Christmas Song</h2>
+        <p class="music-eyebrow">this song reminds me of us this season</p>
+
+        <div class="song-stage">
+          <div class="song-stage-top">
+            <button class="stage-play-btn" id="stagePlayBtn" onclick="toggleMusic()" aria-label="Play Mistletoe">
+              <span id="stagePlayIcon">&#9654;</span>
+            </button>
+            <div class="song-meta">
+              <div class="song-title">Mistletoe</div>
+              <div class="song-artist">Justin Bieber &middot; <span id="musicStatus">mistletoe.mp3</span></div>
+            </div>
+          </div>
+
+          <input type="range" id="scrubber" class="music-scrubber" min="0" max="100" value="0" />
+          <div class="music-times">
+            <span id="curTime">0:00</span>
+            <span id="durTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="vinyl-note-card">
+          <div class="turntable-wrap">
+            <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+            <div class="record-disc" id="recordDisc" onclick="toggleMusic()" title="Tap to play/pause">
+              <img src="anyaelise.jpg" alt="Mistletoe cover" onerror="this.style.display='none'" />
+              <div class="record-center"></div>
+            </div>
+          </div>
+
+          <div class="liner-copy">
+            <p>I picked 'Mistletoe' because I found out that it is one of your favorites too. It makes it feel way more special knowing we both love it.</p>
+            <p>I honestly cannot wait until we get to hear this song, and have that mistletoe moment with you someday.</p>
+          </div>
+        </div>
+
+        <audio id="bgMusic" loop preload="metadata">
+          <source src="mistletoe.mp3" type="audio/mpeg" />
+          <source src="song.mp3" type="audio/mpeg" />
+        </audio>
+
+        <div class="sheet-footer">
+          <button class="sheet-next" onclick="showView('wishes')">next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOURTH PAGE: WISHES -->
+    <section class="view" id="view-wishes">
+      <div class="sheet">
+        <button class="text-back" onclick="showView('music')">&larr; back</button>
+
+        <h2 class="sheet-script">My wishes for you</h2>
+        <p class="wish-header-note">for Alun — just stuff I really hope you get</p>
+
+        <ol class="wish-ledger">
+          <li class="wish-row">
+            <span class="wish-index">01</span>
+            <div>
+              <strong class="wish-title">easier days</strong>
+              <p class="wish-body">fewer draining weeks and days where you don't have to brace for everything.</p>
+            </div>
+          </li>
+
+          <li class="wish-row">
+            <span class="wish-index">02</span>
+            <div>
+              <strong class="wish-title">things working out</strong>
+              <p class="wish-body">the stuff you've been trying to figure out finally landing in your favor. i'm really rooting for you.</p>
+            </div>
+          </li>
+
+          <li class="wish-row">
+            <span class="wish-index">03</span>
+            <div>
+              <strong class="wish-title">your wishes coming true</strong>
+              <p class="wish-body">the big ones, the random ones, and whatever you haven't even told anyone yet.</p>
+            </div>
+          </li>
+
+          <li class="wish-row">
+            <span class="wish-index">04</span>
+            <div>
+              <strong class="wish-title">actual rest</strong>
+              <p class="wish-body">taking a real break without still stressing about everything.</p>
+            </div>
+          </li>
+        </ol>
+
+        <p class="wish-signoff">hoping at least one of these works right away.</p>
+
+        <div class="sheet-footer">
+          <button class="sheet-next" onclick="showView('coupons')">next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIFTH PAGE: COUPONS -->
+    <section class="view" id="view-coupons">
+      <div class="sheet centered">
+        <div style="text-align:left;">
+          <button class="text-back" onclick="showView('wishes')">&larr; back</button>
+        </div>
+        <h2 class="sheet-script">Christmas Coupons</h2>
+        <p class="sheet-sub" style="letter-spacing:0.12em; text-transform:uppercase; font-size:0.68rem;">tap to mark redeemed &middot; or screenshot and send to me</p>
+
+        <div class="ticket-list">
+          <div class="ticket" data-coupon="c1" onclick="toggleCoupon(this)">
+            <div class="ticket-stub">
+              <span class="stub-no">01</span>
+              <span class="stub-label">redeem</span>
+            </div>
+            <div class="ticket-main">
+              <div class="ticket-title">Hugs</div>
+              <div class="ticket-desc">virtual ones for now. claim whenever you need a breather.</div>
+              <div class="ticket-expiry">unlimited &middot; no expiry</div>
+            </div>
+          </div>
+
+          <div class="ticket" data-coupon="c2" onclick="toggleCoupon(this)">
+            <div class="ticket-stub">
+              <span class="stub-no">02</span>
+              <span class="stub-label">redeem</span>
+            </div>
+            <div class="ticket-main">
+              <div class="ticket-title">Kisses</div>
+              <div class="ticket-desc">still all yours whenever you ask.</div>
+              <div class="ticket-expiry">unlimited &middot; no expiry</div>
+            </div>
+          </div>
+
+          <div class="ticket" data-coupon="c3" onclick="toggleCoupon(this)">
+            <div class="ticket-stub">
+              <span class="stub-no">03</span>
+              <span class="stub-label">redeem</span>
+            </div>
+            <div class="ticket-main">
+              <div class="ticket-title">Unlimited Favors</div>
+              <div class="ticket-desc">literally anything you want to ask of me. no questions asked.</div>
+              <div class="ticket-expiry">unlimited &middot; no expiry</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sheet-footer">
+          <button class="sheet-next" onclick="showView('letter')">next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIXTH PAGE: LETTER -->
+    <section class="view" id="view-letter">
+      <div class="sheet">
+        <button class="text-back" onclick="showView('coupons')">&larr; back</button>
+        <h2 class="sheet-script">Dear Alun,</h2>
+        <p class="sheet-sub">christmas 2026</p>
+
+        <div class="letter-body">
+          <p>Merry Christmas, Baby! I know this is just a simple gift, but I hope you like it.</p>
+          <p>This is our first Christmas together, and although we are far apart right now, I am so grateful to share this season with you. I want to thank you for always being there, especially through difficult moments. Meeting you has been one of the best blessings of my year. </p>
+          <p>I sincerely hope that next Christmas, and next the Christmases to follow, we will be able to celebrate together in person. It is wonderful to think that by our second Christmas together, you will already be a teacher. I know how much dedication you put into your work, and you are going to be such an incredible guide for your students. </p>
+          <p>Even with the distance between us, I want you to know that I am always here for you. I hope you get to enjoy some well-deserved rest, eat good food with you family, and have a gentle start to the new year.  </p>
+          <p> Until then, please know how much you mean to me</p>
+          <P>Wishing you a very Merry Christmas!</P>
+          <div class="letter-sign">— Mavmav</div>
+        </div>
+
+        <div class="sheet-footer" style="justify-content:center; margin-top:1.75rem;">
+          <button class="return-home-pill" onclick="showView('welcome')">return home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showView(id) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + id).classList.add('active');
+      document.getElementById('topLinks').classList.toggle('hidden', id === 'welcome');
+      document.querySelectorAll('#topLinks button').forEach(b => {
+        b.classList.toggle('active', b.dataset.step === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function loadCoupons() {
+      document.querySelectorAll('.ticket[data-coupon]').forEach(el => {
+        if (localStorage.getItem('alun_coupon_' + el.dataset.coupon) === '1') {
+          el.classList.add('redeemed');
+        }
+      });
+    }
+
+    function toggleCoupon(el) {
+      const redeemed = el.classList.toggle('redeemed');
+      const key = 'alun_coupon_' + el.dataset.coupon;
+      if (redeemed) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    }
+
+    loadCoupons();
+
+    // Coded Tulips & Red Roses Bouquet on Canvas
+    function drawMixedBouquet() {
+      const canvas = document.getElementById('mixedBouquet');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const backPaper = ctx.createLinearGradient(110, 70, 410, 460);
+      backPaper.addColorStop(0, '#d8b486');
+      backPaper.addColorStop(0.55, '#b68a56');
+      backPaper.addColorStop(1, '#7f5b31');
+      ctx.fillStyle = backPaper;
+      ctx.beginPath();
+      ctx.moveTo(138, 148);
+      ctx.lineTo(94, 86);
+      ctx.lineTo(182, 118);
+      ctx.lineTo(260, 58);
+      ctx.lineTo(348, 118);
+      ctx.lineTo(426, 96);
+      ctx.lineTo(382, 244);
+      ctx.lineTo(306, 442);
+      ctx.lineTo(260, 514);
+      ctx.lineTo(214, 442);
+      ctx.lineTo(138, 244);
+      ctx.closePath();
+      ctx.fill();
+
+      function drawLeaf(x, y, angle, len, wid, color) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.5, -wid, len, 0);
+        ctx.quadraticCurveTo(len * 0.5, wid, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      [
+        [130, 224, -2.35, 84, 19, '#2e4e29'],
+        [168, 162, -1.9, 80, 18, '#3f6637'],
+        [348, 165, -1.15, 80, 18, '#385d32'],
+        [388, 228, -0.7, 84, 19, '#2b4926'],
+        [194, 292, -2.55, 70, 16, '#264222'],
+        [326, 292, -0.55, 70, 16, '#30522b']
+      ].forEach(l => drawLeaf(...l));
+
+      function drawTulip(cx, cy, scale, angle, cTop, cBot) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.scale(scale, scale);
+
+        const grad = ctx.createLinearGradient(0, -45, 0, 40);
+        grad.addColorStop(0, cTop);
+        grad.addColorStop(1, cBot);
+
+        ctx.fillStyle = cBot;
+        ctx.beginPath();
+        ctx.moveTo(-2, 34);
+        ctx.bezierCurveTo(-40, 26, -42, -26, -16, -42);
+        ctx.bezierCurveTo(-4, -18, 2, 10, -2, 34);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(2, 34);
+        ctx.bezierCurveTo(40, 26, 42, -26, 16, -42);
+        ctx.bezierCurveTo(4, -18, -2, 10, 2, 34);
+        ctx.fill();
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(0, 36);
+        ctx.bezierCurveTo(-30, 28, -28, -18, 0, -48);
+        ctx.bezierCurveTo(28, -18, 30, 28, 0, 36);
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255, 240, 232, 0.35)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -38);
+        ctx.quadraticCurveTo(-12, -10, -4, 24);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawRose(cx, cy, radius, tilt) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(tilt);
+
+        const layers = [
+          { count: 7, dist: radius * 0.58, r: radius * 0.52, color: '#610615' },
+          { count: 6, dist: radius * 0.38, r: radius * 0.44, color: '#980e26' },
+          { count: 5, dist: radius * 0.2, r: radius * 0.34, color: '#c41835' },
+          { count: 1, dist: 0, r: radius * 0.22, color: '#45040e' }
+        ];
+
+        layers.forEach((layer, li) => {
+          for (let i = 0; i < layer.count; i++) {
+            const ang = (i / layer.count) * Math.PI * 2 + li * 0.55;
+            ctx.save();
+            ctx.translate(Math.cos(ang) * layer.dist, Math.sin(ang) * layer.dist);
+            ctx.rotate(ang + Math.PI / 2);
+            const g = ctx.createRadialGradient(-layer.r * 0.2, -layer.r * 0.2, 2, 0, 0, layer.r * 1.15);
+            g.addColorStop(0, li === 1 ? '#df314c' : '#b21029');
+            g.addColorStop(0.65, layer.color);
+            g.addColorStop(1, '#34020a');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, layer.r * 1.05, layer.r * 0.78, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+        ctx.restore();
+      }
+
+      drawTulip(164, 136, 0.94, -0.46, '#ffc2d1', '#d64b6d');
+      drawTulip(262, 106, 1.0, 0.04, '#ffe9ba', '#d49848');
+      drawTulip(358, 140, 0.92, 0.48, '#ffb3c1', '#cb3b5d');
+      drawTulip(134, 224, 0.84, -0.8, '#ffd4de', '#c84866');
+      drawTulip(388, 228, 0.84, 0.8, '#ffd9a0', '#c48335');
+
+      drawRose(210, 186, 35, -0.2);
+      drawRose(308, 188, 37, 0.25);
+      drawRose(176, 250, 34, -0.35);
+      drawRose(260, 232, 43, 0.05);
+      drawRose(342, 250, 36, 0.35);
+      drawRose(222, 296, 34, -0.15);
+      drawRose(298, 298, 36, 0.2);
+
+      const frontPaper = ctx.createLinearGradient(130, 260, 390, 520);
+      frontPaper.addColorStop(0, '#e3bf92');
+      frontPaper.addColorStop(0.5, '#c69862');
+      frontPaper.addColorStop(1, '#8f6637');
+      ctx.fillStyle = frontPaper;
+      ctx.beginPath();
+      ctx.moveTo(132, 262);
+      ctx.lineTo(260, 352);
+      ctx.lineTo(388, 262);
+      ctx.lineTo(316, 442);
+      ctx.lineTo(260, 520);
+      ctx.lineTo(204, 442);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 240, 215, 0.24)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(185, 310);
+      ctx.lineTo(256, 495);
+      ctx.moveTo(335, 310);
+      ctx.lineTo(264, 495);
+      ctx.stroke();
+
+      const ribbon = ctx.createLinearGradient(180, 410, 340, 450);
+      ribbon.addColorStop(0, '#740617');
+      ribbon.addColorStop(0.5, '#cf1b39');
+      ribbon.addColorStop(1, '#5e0412');
+      ctx.fillStyle = ribbon;
+
+      ctx.beginPath();
+      ctx.moveTo(252, 428); ctx.lineTo(208, 535); ctx.lineTo(232, 526); ctx.lineTo(240, 545); ctx.lineTo(264, 434);
+      ctx.closePath(); ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(268, 428); ctx.lineTo(312, 535); ctx.lineTo(288, 526); ctx.lineTo(280, 545); ctx.lineTo(256, 434);
+      ctx.closePath(); ctx.fill();
+
+      ctx.beginPath(); ctx.ellipse(216, 424, 42, 20, -0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(304, 424, 42, 20, 0.22, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#da2442';
+      ctx.beginPath(); ctx.roundRect(245, 410, 30, 28, 8); ctx.fill();
+    }
+
+    drawMixedBouquet();
+
+    const bgMusic = document.getElementById('bgMusic');
+    const stagePlayIcon = document.getElementById('stagePlayIcon');
+    const musicStatus = document.getElementById('musicStatus');
+    const scrubber = document.getElementById('scrubber');
+    const curTime = document.getElementById('curTime');
+    const durTime = document.getElementById('durTime');
+    const recordDisc = document.getElementById('recordDisc');
+    const tonearm = document.getElementById('tonearm');
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return '0:00';
+      return `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, '0')}`;
+    }
+
+    bgMusic.addEventListener('loadedmetadata', () => {
+      durTime.textContent = fmt(bgMusic.duration);
+    });
+
+    bgMusic.addEventListener('timeupdate', () => {
+      if (bgMusic.duration) {
+        scrubber.value = (bgMusic.currentTime / bgMusic.duration) * 100;
+        curTime.textContent = fmt(bgMusic.currentTime);
+      }
+    });
+
+    scrubber.addEventListener('input', () => {
+      if (bgMusic.duration) {
+        bgMusic.currentTime = (scrubber.value / 100) * bgMusic.duration;
+      }
+    });
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          stagePlayIcon.innerHTML = '&#10074;&#10074;';
+          musicStatus.textContent = 'playing';
+          recordDisc.classList.add('spinning');
+          tonearm.classList.add('playing');
+        }).catch(() => {
+          musicStatus.textContent = 'put mistletoe.mp3 next to index.html';
+        });
+      } else {
+        bgMusic.pause();
+        stagePlayIcon.innerHTML = '&#9654;';
+        musicStatus.textContent = 'paused';
+        recordDisc.classList.remove('spinning');
+        tonearm.classList.remove('playing');
+      }
+    }
+
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w, h, flakes;
+
+    function initSnow() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      flakes = Array.from({ length: 60 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.9 + 0.6,
+        s: Math.random() * 0.6 + 0.25,
+        d: Math.random() * 0.36 - 0.18,
+        o: Math.random() * 0.4 + 0.18
+      }));
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 244, 240, ${f.o})`;
+        ctx.fill();
+        f.y += f.s;
+        f.x += f.d;
+        if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', initSnow);
+    initSnow();
+    drawSnow();
+  </script>
+</body>
+</html>
